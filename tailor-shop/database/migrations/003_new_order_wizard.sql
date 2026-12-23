@@ -1,0 +1,37 @@
+-- Migration 003: Order measurements snapshot table for 3-Step New Order Wizard
+-- Safe and idempotent; does NOT delete or alter existing data.
+
+CREATE TABLE IF NOT EXISTS `order_measurements` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `order_id` INT UNSIGNED NOT NULL,
+  `customer_id` INT UNSIGNED NOT NULL,
+  `source_profile_id` INT UNSIGNED DEFAULT NULL,
+  `profile_name` VARCHAR(120) DEFAULT NULL,
+  `garment_category` VARCHAR(60) DEFAULT NULL,
+  `unit` ENUM('in','cm') NOT NULL DEFAULT 'in',
+  `length` DECIMAL(6,2) DEFAULT NULL,
+  `shoulder` DECIMAL(6,2) DEFAULT NULL,
+  `chest` DECIMAL(6,2) DEFAULT NULL,
+  `waist` DECIMAL(6,2) DEFAULT NULL,
+  `hip` DECIMAL(6,2) DEFAULT NULL,
+  `sleeves` DECIMAL(6,2) DEFAULT NULL,
+  `armhole` DECIMAL(6,2) DEFAULT NULL,
+  `neck` DECIMAL(6,2) DEFAULT NULL,
+  `collar` DECIMAL(6,2) DEFAULT NULL,
+  `ban` DECIMAL(6,2) DEFAULT NULL,
+  `upper_waist` DECIMAL(6,2) DEFAULT NULL,
+  `lower_waist` DECIMAL(6,2) DEFAULT NULL,
+  `shalwar` DECIMAL(6,2) DEFAULT NULL,
+  `pancha` DECIMAL(6,2) DEFAULT NULL,
+  `additional_measurements` TEXT DEFAULT NULL,
+  `special_instructions` TEXT DEFAULT NULL,
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_order_measurements_order` (`order_id`),
+  KEY `idx_order_measurements_customer` (`customer_id`),
+  KEY `fk_order_measurements_profile` (`source_profile_id`),
+  CONSTRAINT `fk_order_measurements_order` FOREIGN KEY (`order_id`) REFERENCES `orders` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `fk_order_measurements_customer` FOREIGN KEY (`customer_id`) REFERENCES `customers` (`id`) ON DELETE RESTRICT,
+  CONSTRAINT `fk_order_measurements_profile` FOREIGN KEY (`source_profile_id`) REFERENCES `customer_measurements` (`id`) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

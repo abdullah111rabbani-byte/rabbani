@@ -1,0 +1,431 @@
+/* ============================================================================
+   GOLDEN STITCH & FABRIC — 3-Step New Order Wizard Styling
+   Premium Matte Black, Luxury Gold & White (Light & Dark Mode Compatible)
+   ============================================================================ */
+
+/* Progress Stepper Shell */
+.gs-wizard-stepper {
+  background: linear-gradient(135deg, #0b0d12 0%, #141923 100%);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 16px;
+  padding: 20px 24px 16px;
+  box-shadow: var(--gs-shadow);
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.gs-wizard-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  position: relative;
+  z-index: 2;
+}
+
+.gs-wizard-step {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 12px;
+  padding: 12px 14px;
+  color: #8f8c83;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.24s ease;
+  width: 100%;
+}
+
+.gs-wizard-step:disabled {
+  cursor: default;
+  opacity: 0.72;
+}
+
+.gs-wizard-step-num {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #1b202b;
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  color: #9e9a8e;
+  font-weight: 700;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.24s ease;
+}
+
+.gs-wizard-step-meta {
+  min-width: 0;
+}
+
+.gs-wizard-step-tag {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  color: #7c7a72;
+  display: block;
+}
+
+.gs-wizard-step-title {
+  font-family: var(--gs-font-serif);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #c8c3b8;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Active step */
+.gs-wizard-step.is-active {
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.18) 0%, rgba(212, 175, 55, 0.05) 100%);
+  border-color: rgba(212, 175, 55, 0.72);
+  box-shadow: 0 0 22px rgba(212, 175, 55, 0.18);
+}
+.gs-wizard-step.is-active .gs-wizard-step-num {
+  background: linear-gradient(135deg, #f3d678 0%, #c49b26 100%);
+  border-color: #f3d678;
+  color: #0b0d11;
+  box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.22);
+}
+.gs-wizard-step.is-active .gs-wizard-step-tag {
+  color: #e9c964;
+}
+.gs-wizard-step.is-active .gs-wizard-step-title {
+  color: #ffffff;
+}
+
+/* Completed step */
+.gs-wizard-step.is-completed {
+  background: rgba(16, 185, 129, 0.09);
+  border-color: rgba(16, 185, 129, 0.42);
+}
+.gs-wizard-step.is-completed:hover {
+  border-color: #d4af37;
+}
+.gs-wizard-step.is-completed .gs-wizard-step-num {
+  background: #10b981;
+  border-color: #10b981;
+  color: #ffffff;
+}
+.gs-wizard-step.is-completed .gs-wizard-step-tag {
+  color: #6ee7b7;
+}
+.gs-wizard-step.is-completed .gs-wizard-step-title {
+  color: #e8f5ef;
+}
+
+.gs-wizard-progress-track {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 99px;
+  margin-top: 16px;
+  overflow: hidden;
+}
+.gs-wizard-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #b8911f 0%, #f3d678 100%);
+  border-radius: 99px;
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.55);
+}
+
+/* Panels */
+.gs-wizard-panel {
+  display: none;
+  animation: gsFadeUp 0.28s ease both;
+}
+.gs-wizard-panel.is-active {
+  display: block;
+}
+
+/* Customer live search dropdown */
+.gs-cust-search-box {
+  position: relative;
+}
+.gs-cust-results {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: var(--gs-surface);
+  border: 1px solid var(--gs-gold-border);
+  border-radius: 12px;
+  box-shadow: var(--gs-shadow-lg);
+  max-height: 310px;
+  overflow-y: auto;
+  z-index: 1030;
+  display: none;
+}
+.gs-cust-results.is-open {
+  display: block;
+}
+.gs-cust-result-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--gs-border);
+  cursor: pointer;
+  transition: background 0.14s ease;
+}
+.gs-cust-result-item:last-child {
+  border-bottom: none;
+}
+.gs-cust-result-item:hover {
+  background: var(--gs-gold-soft);
+}
+
+/* Customer Preview Card */
+.gs-cust-preview {
+  background: linear-gradient(135deg, #0d1016 0%, #151a24 100%);
+  color: #f3efe6;
+  border: 1px solid rgba(212, 175, 55, 0.42);
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Step 2 Unit Selector Pill */
+.gs-unit-toggle {
+  display: inline-flex;
+  background: var(--gs-bg);
+  border: 1px solid var(--gs-border-strong);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 3px;
+}
+.gs-unit-toggle input {
+  display: none;
+}
+.gs-unit-toggle label {
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--gs-text-secondary);
+  margin: 0;
+  transition: all 0.18s ease;
+}
+.gs-unit-toggle input:checked + label {
+  background: linear-gradient(135deg, #e0bd52 0%, #b8911f 100%);
+  color: #0b0d11;
+  box-shadow: 0 2px 8px rgba(196, 155, 38, 0.28);
+}
+
+/* Measurement input highlight */
+.gs-measure-field {
+  transition: transform 0.16s ease;
+}
+.gs-measure-field .input-group-text {
+  font-size: 0.72rem;
+  font-weight: 700;
+  min-width: 34px;
+  justify-content: center;
+}
+.gs-measure-field.is-focused .form-label {
+  color: var(--gs-gold);
+}
+.gs-measure-field.is-focused .form-control {
+  border-color: var(--gs-gold-bright);
+  box-shadow: 0 0 0 3px var(--gs-gold-glow);
+}
+
+/* Interactive Visual Suit Measurement Diagram */
+.gs-diagram-card {
+  position: sticky;
+  top: calc(var(--gs-topbar-h) + 18px);
+  background: linear-gradient(180deg, #0c0f15 0%, #141923 100%);
+  border: 1px solid rgba(212, 175, 55, 0.34);
+  border-radius: 16px;
+  padding: 18px;
+  color: #f3efe6;
+  box-shadow: var(--gs-shadow-lg);
+}
+.gs-diagram-readout {
+  background: rgba(212, 175, 55, 0.12);
+  border: 1px solid rgba(212, 175, 55, 0.32);
+  border-radius: 10px;
+  padding: 9px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  margin-bottom: 12px;
+}
+.gs-suit-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.gs-suit-svg .m-guide {
+  opacity: 0.28;
+  transition: opacity 0.2s ease, stroke-width 0.2s ease;
+}
+.gs-suit-svg .m-guide line,
+.gs-suit-svg .m-guide path,
+.gs-suit-svg .m-guide ellipse {
+  stroke: #d4af37;
+}
+.gs-suit-svg .m-guide circle {
+  fill: #d4af37;
+}
+.gs-suit-svg .m-guide text {
+  fill: #d9d3c4;
+  font-family: var(--gs-font-sans);
+  font-size: 10px;
+  font-weight: 600;
+}
+.gs-suit-svg .m-guide.is-active {
+  opacity: 1 !important;
+  filter: drop-shadow(0 0 6px rgba(243, 214, 120, 0.85));
+}
+.gs-suit-svg .m-guide.is-active line,
+.gs-suit-svg .m-guide.is-active path,
+.gs-suit-svg .m-guide.is-active ellipse {
+  stroke: #f6e299;
+  stroke-width: 2.6;
+}
+.gs-suit-svg .m-guide.is-active text {
+  fill: #f6e299;
+  font-weight: 700;
+}
+.gs-suit-svg .m-guide.has-value {
+  opacity: 0.62;
+}
+
+/* Payment Method Cards */
+.gs-pay-methods {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+.gs-pay-method input {
+  display: none;
+}
+.gs-pay-method label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 11px 6px;
+  border-radius: 12px;
+  border: 1.5px solid var(--gs-border-strong);
+  background: var(--gs-surface-alt);
+  color: var(--gs-text-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  margin: 0;
+  height: 100%;
+  transition: all 0.16s ease;
+}
+.gs-pay-method label i {
+  font-size: 1.15rem;
+  color: var(--gs-text-muted);
+}
+.gs-pay-method label:hover {
+  border-color: var(--gs-gold);
+}
+.gs-pay-method input:checked + label {
+  background: #10141b;
+  border-color: #d4af37;
+  color: #f6e299;
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+}
+.gs-pay-method input:checked + label i {
+  color: #d4af37;
+}
+
+/* Wizard action bar */
+.gs-wizard-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+  padding: 16px 20px;
+  background: var(--gs-surface);
+  border: 1px solid var(--gs-border);
+  border-radius: 14px;
+  box-shadow: var(--gs-shadow-sm);
+}
+
+/* Success Screen */
+.gs-success-card {
+  max-width: 780px;
+  margin: 12px auto 32px;
+  background: var(--gs-surface);
+  border: 1px solid var(--gs-gold-border);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--gs-shadow-lg);
+}
+.gs-success-hero {
+  background: linear-gradient(135deg, #0b0d12 0%, #161b26 100%);
+  color: #f5efe2;
+  padding: 36px 28px;
+  text-align: center;
+  border-bottom: 2px solid #d4af37;
+}
+.gs-success-ring {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: rgba(16, 185, 129, 0.16);
+  border: 2px solid #10b981;
+  color: #34d399;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.3rem;
+  margin-bottom: 14px;
+  box-shadow: 0 0 28px rgba(16, 185, 129, 0.3);
+}
+
+@media (max-width: 991.98px) {
+  .gs-wizard-steps {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .gs-wizard-step {
+    padding: 10px 12px;
+  }
+  .gs-diagram-card {
+    position: static;
+  }
+  .gs-pay-methods {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 575.98px) {
+  .gs-wizard-stepper {
+    padding: 14px;
+  }
+  .gs-pay-methods {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .gs-wizard-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .gs-wizard-actions .btn,
+  .gs-wizard-actions > div {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+}

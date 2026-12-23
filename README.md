@@ -46,3 +46,31 @@ in temporary browser memory only. Do not enter real customer information there.
 ```sh
 npm test
 ```
+
+## Complete PHP/MySQL Tailor Application
+
+The uploaded full application is available in [`tailor-shop/`](tailor-shop/).
+It includes authentication, customer and measurement management, atomic
+order/payment creation, receipts, reports, settings, and role-based access.
+
+To run it locally with Docker:
+
+```sh
+cd tailor-shop
+docker network create tailor-net
+docker run -d --name tailor-db --network tailor-net \
+  -e MYSQL_DATABASE=golden_stitch_db \
+  -e MYSQL_ROOT_PASSWORD=golden-stitch-local-root \
+  -e MYSQL_USER=golden_stitch \
+  -e MYSQL_PASSWORD=golden-stitch-local \
+  -v tailor_mysql:/var/lib/mysql mysql:8.0
+docker build -t golden-tailor:live .
+docker run -d --name tailor-app --network tailor-net \
+  -e GS_DB_HOST=tailor-db -e GS_DB_NAME=golden_stitch_db \
+  -e GS_DB_USER=golden_stitch -e GS_DB_PASS=golden-stitch-local \
+  -p 8088:80 golden-tailor:live
+```
+
+Open `http://localhost:8088/`. The migration creates the default accounts;
+change their passwords immediately after first login. The PHP app is designed
+for MySQL/PHP hosting and cannot run on GitHub Pages.

@@ -1,0 +1,36 @@
+services:
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: golden_stitch_db
+      MYSQL_ROOT_PASSWORD: golden-stitch-local-root
+      MYSQL_USER: golden_stitch
+      MYSQL_PASSWORD: golden-stitch-local
+    volumes:
+      - tailor_mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-pgolden-stitch-local-root"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      GS_DB_HOST: db
+      GS_DB_PORT: 3306
+      GS_DB_NAME: golden_stitch_db
+      GS_DB_USER: golden_stitch
+      GS_DB_PASS: golden-stitch-local
+    ports:
+      - "8088:80"
+
+volumes:
+  tailor_mysql:
