@@ -14,6 +14,7 @@ const fs = require("fs");
 const path = require("path");
 const http = require("http");
 const chatHandler = require("./api/chat");
+let tailorHandler;
 
 // Lightweight .env loader (no external dependency required)
 function loadEnvFile() {
@@ -57,7 +58,7 @@ const MIME_TYPES = {
 const BLOCKED_PREFIXES = ["/api/", "/server.js", "/.env", "/."];
 
 function serveStatic(req, res, pathname) {
-    const safePath = pathname === "/" ? "/index.html" : pathname;
+    const safePath = pathname === "/" ? "/index.html" : pathname.endsWith("/") ? `${pathname}index.html` : pathname;
     const decoded = decodeURIComponent(safePath);
     if (BLOCKED_PREFIXES.some((prefix) => decoded.startsWith(prefix))) {
         res.writeHead(403, { "Content-Type": "text/plain; charset=utf-8" });
@@ -90,14 +91,22 @@ const server = http.createServer((req, res) => {
     if (parsedUrl.pathname === "/api/chat") {
         return chatHandler(req, res);
     }
+    if (parsedUrl.pathname.startsWith("/api/tailor/")) {
+        tailorHandler = tailorHandler || require("./api/tailor");
+        return tailorHandler(req, res);
+    }
     return serveStatic(req, res, parsedUrl.pathname);
 });
 
-server.listen(PORT, "127.0.0.1", () => {
-    const provider = process.env.GEMINI_API_KEY
-        ? "Gemini API configured"
-        : process.env.OPENAI_API_KEY
-            ? "OpenAI API configured"
-            : "Knowledge-Base Fallback Mode (no API key set)";
-    console.log(`Portfolio server running at http://localhost:${PORT} [${provider}]`);
-});
+if (require.main === module) {
+    server.listen(PORT, "127.0.0.1", () => {
+        const provider = process.env.GEMINI_API_KEY
+            ? "Gemini API configured"
+            : process.env.OPENAI_API_KEY
+                ? "OpenAI API configured"
+                : "Knowledge-Base Fallback Mode (no API key set)";
+        console.log(`Portfolio server running at http://localhost:${PORT} [${provider}]`);
+    });
+}
+
+module.exports = server;

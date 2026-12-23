@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#11110f">
+    <title>Golden Stitch &amp; Fabric — Tailor Desk</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="tailor.css">
+    <script src="tailor.js" defer></script>
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <a class="brand" href="./" aria-label="Golden Stitch and Fabric home">
+                <span class="brand-mark" aria-hidden="true">GS</span>
+                <span><strong>GOLDEN STITCH</strong><small>&amp; FABRIC</small></span>
+            </a>
+            <p class="side-label">WORKSPACE</p>
+            <nav class="side-nav" aria-label="Main navigation">
+                <button class="nav-item active" type="button" data-page="orders"><span aria-hidden="true">▦</span> Orders</button>
+                <button class="nav-item" type="button" data-page="payments"><span aria-hidden="true">◈</span> Payments</button>
+                <button class="nav-item" type="button" data-page="receipts"><span aria-hidden="true">▤</span> Receipts</button>
+            </nav>
+            <div class="sidebar-note">
+                <span class="status-dot"></span>
+                <span><strong>Tailor desk</strong><small>Local workspace</small></span>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">GOLDEN STITCH &amp; FABRIC</p>
+                    <h1 id="page-title">Orders</h1>
+                </div>
+                <div class="topbar-actions">
+                    <span class="today-label" id="today-label"></span>
+                    <button class="button button-gold" id="top-new-order" type="button">＋ <span>New Order</span></button>
+                </div>
+            </header>
+
+            <div class="demo-banner" id="demo-banner" role="note" hidden>
+                <strong>PUBLIC DEMO</strong>
+                <span>Preview only — entries stay in this browser tab and are cleared when you leave or refresh. Do not enter real customer information.</span>
+            </div>
+            <div class="notice" id="notice" role="status" aria-live="polite" hidden></div>
+
+            <section class="page-section" id="orders-page">
+                <div class="section-heading">
+                    <div><p class="eyebrow">WORK QUEUE</p><h2>Recent orders</h2></div>
+                    <button class="button button-outline" id="refresh-orders" type="button">↻ <span>Refresh</span></button>
+                </div>
+                <div class="table-card">
+                    <div class="table-wrap">
+                        <table>
+                            <thead><tr><th>ORDER</th><th>CUSTOMER</th><th>DELIVERY</th><th>STATUS</th><th>TOTAL</th><th>PAYMENT</th><th></th></tr></thead>
+                            <tbody id="orders-table"><tr><td class="empty-row" colspan="7">Loading orders…</td></tr></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section class="page-section" id="payments-page" hidden>
+                <div class="section-heading"><div><p class="eyebrow">CASH FLOW</p><h2>Payments</h2></div></div>
+                <div class="table-card"><div class="table-wrap">
+                    <table><thead><tr><th>ORDER</th><th>CUSTOMER</th><th>AMOUNT RECEIVED</th><th>METHOD</th><th>STATUS</th><th>DATE</th></tr></thead>
+                    <tbody id="payments-table"><tr><td class="empty-row" colspan="6">Loading payments…</td></tr></tbody></table>
+                </div></div>
+            </section>
+
+            <section class="page-section" id="receipts-page" hidden>
+                <div class="section-heading"><div><p class="eyebrow">ORDER DOCUMENTS</p><h2>Receipts</h2></div></div>
+                <div class="table-card"><div class="table-wrap">
+                    <table><thead><tr><th>RECEIPT</th><th>ORDER</th><th>CUSTOMER</th><th>CREATED</th><th></th></tr></thead>
+                    <tbody id="receipts-table"><tr><td class="empty-row" colspan="5">Loading receipts…</td></tr></tbody></table>
+                </div></div>
+            </section>
+
+            <section class="page-section order-flow" id="new-order-page" hidden>
+                <div class="flow-heading">
+                    <button class="text-button" id="cancel-order" type="button">← Cancel</button>
+                    <div><p class="eyebrow">ORDER WORKFLOW</p><h2>Create a new order</h2></div>
+                    <span class="draft-tag">3-STEP ORDER</span>
+                </div>
+
+                <ol class="stepper" aria-label="Order creation progress">
+                    <li class="step active" data-step-indicator="1"><span class="step-number">01</span><span><strong>Customer Details</strong><small>Choose or add a customer</small></span></li>
+                    <li class="step" data-step-indicator="2"><span class="step-number">02</span><span><strong>Suit Measurements</strong><small>Record garment details</small></span></li>
+                    <li class="step" data-step-indicator="3"><span class="step-number">03</span><span><strong>Payment &amp; Confirmation</strong><small>Review and save the order</small></span></li>
+                </ol>
+
+                <form id="order-form" novalidate>
+                    <section class="step-panel" data-step-panel="1">
+                        <div class="panel-heading"><div><p class="eyebrow">STEP 01</p><h3>Customer details</h3></div><p>Search for a returning customer or create a new profile.</p></div>
+                        <div class="search-panel">
+                            <label for="customer-search">Find an existing customer</label>
+                            <div class="search-row"><span aria-hidden="true">⌕</span><input id="customer-search" type="search" autocomplete="off" placeholder="Search name, customer ID, or phone"><button class="button button-outline" id="new-customer" type="button">＋ New customer</button></div>
+                            <div class="customer-results" id="customer-results" role="listbox" aria-label="Customer search results" hidden></div>
+                        </div>
+                        <div class="customer-preview" id="customer-preview" hidden></div>
+                        <div class="form-grid">
+                            <div class="field"><label for="customer-id">Customer ID</label><input id="customer-id" name="customerId" placeholder="Generated when saved" readonly></div>
+                            <div class="field"><label for="customer-name">Full name <span class="required">*</span></label><input id="customer-name" name="fullName" autocomplete="name" maxlength="120" placeholder="e.g. Muhammad Ahmed" required></div>
+                            <div class="field"><label for="customer-phone">Phone number <span class="required">*</span></label><input id="customer-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="e.g. 0300-1234567" required></div>
+                            <div class="field"><label for="customer-whatsapp">WhatsApp number <span class="optional">OPTIONAL</span></label><input id="customer-whatsapp" name="whatsapp" type="tel" maxlength="40" placeholder="If different from phone"></div>
+                            <div class="field field-wide"><label for="customer-address">Complete address <span class="required">*</span></label><textarea id="customer-address" name="address" rows="2" maxlength="500" placeholder="House, street, sector or area" required></textarea></div>
+                            <div class="field"><label for="customer-city">City <span class="optional">OPTIONAL</span></label><input id="customer-city" name="city" maxlength="120" placeholder="e.g. Islamabad"></div>
+                        </div>
+                        <div class="step-actions"><button class="button button-outline" id="save-customer" type="button">Save Customer</button><button class="button button-gold" type="button" data-next="2">Next: Suit Measurements <span aria-hidden="true">→</span></button></div>
+                    </section>
+
+                    <section class="step-panel" data-step-panel="2" hidden>
+                        <div class="panel-heading"><div><p class="eyebrow">STEP 02</p><h3>Suit measurements</h3></div><p>Measurements are saved as a reusable profile and copied into this order.</p></div>
+                        <div class="selected-customer" id="measurement-customer"></div>
+                        <div class="measurement-toolbar"><div><strong>Body &amp; garment measurements</strong><span>Enter each measurement in the selected unit.</span></div><label class="unit-select" for="measurement-unit">UNIT<select id="measurement-unit"><option value="inches">Inches</option><option value="centimeters">Centimeters</option></select></label></div>
+                        <div class="measurement-layout">
+                            <div class="measurement-grid" id="measurement-fields"></div>
+                            <figure class="measurement-figure">
+                                <svg viewBox="0 0 220 310" role="img" aria-labelledby="diagram-title diagram-desc">
+                                    <title id="diagram-title">Men's suit measurement reference</title><desc id="diagram-desc">A simple tailor's reference outline showing shoulder, chest, waist, sleeve and garment length measurements.</desc>
+                                    <g fill="none" stroke="#cfaa58" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="110" cy="27" r="17"/><path d="M92 48c-13 3-23 13-27 27l-13 55 18 5 14-43 5 48-5 72-20 74h28l18-67 18 67h28l-20-74-5-72 5-48 14 43 18-5-13-55c-4-14-14-24-27-27l-18 17z"/>
+                                        <path d="M71 88h78M82 124h56M83 171h54M110 51v215M53 264h112"/>
+                                        <path d="M62 88h-9m92 0h9M82 124h-9m72 0h-9M83 171h-9m63 0h-9M53 264h-9m121 0h9" stroke-dasharray="3 4"/>
+                                    </g>
+                                    <g fill="#e9d8b3" font-family="sans-serif" font-size="9">
+                                        <text x="78" y="82">CHEST</text><text x="83" y="118">WAIST</text><text x="85" y="165">HIP</text><text x="115" y="244">LENGTH</text>
+                                    </g>
+                                </svg>
+                                <figcaption>Reference guide · not to scale</figcaption>
+                            </figure>
+                        </div>
+                        <div class="form-grid extra-grid">
+                            <div class="field field-wide"><label for="additional-measurements">Additional measurements <span class="optional">OPTIONAL</span></label><textarea id="additional-measurements" rows="3" maxlength="3000" placeholder="Any other measurements or fitting notes"></textarea></div>
+                            <div class="field field-wide"><label for="special-instructions">Special instructions <span class="optional">OPTIONAL</span></label><textarea id="special-instructions" rows="3" maxlength="3000" placeholder="Fabric preference, cut, buttons, or finishing details"></textarea></div>
+                        </div>
+                        <div class="step-actions step-actions-split"><button class="button button-outline" type="button" data-back="1">← Back: Customer Details</button><div><button class="button button-quiet" id="reset-measurements" type="button">Reset Measurements</button><button class="button button-gold" type="button" data-next="3">Next: Payment &amp; Confirmation <span aria-hidden="true">→</span></button></div></div>
+                    </section>
+
+                    <section class="step-panel" data-step-panel="3" hidden>
+                        <div class="panel-heading"><div><p class="eyebrow">STEP 03</p><h3>Payment &amp; confirmation</h3></div><p>Set delivery and payment details, then review the complete order before saving.</p></div>
+                        <div class="order-meta-grid">
+                            <div class="field"><label for="suit-type">Suit type</label><select id="suit-type"><option>2-Piece Suit</option><option>3-Piece Suit</option><option>Shalwar Kameez</option><option>Waistcoat</option><option>Trouser</option><option>Alteration</option><option>Other</option></select></div>
+                            <div class="field"><label for="order-date">Order date</label><input id="order-date" type="date" required></div>
+                            <div class="field"><label for="delivery-date">Delivery date</label><input id="delivery-date" type="date" required></div>
+                            <div class="field"><label for="order-status">Initial order status</label><select id="order-status"><option>Pending</option><option>In Progress</option><option>Ready</option><option>Delivered</option><option>Cancelled</option></select></div>
+                        </div>
+                        <div class="payment-card">
+                            <div class="payment-title"><div><p class="eyebrow">ORDER PAYMENT</p><h4>Charges &amp; payment</h4></div><span class="currency-badge">PKR · Rs</span></div>
+                            <div class="payment-grid">
+                                <div class="field"><label for="stitching-charges">Stitching charges</label><div class="amount-input"><span>Rs</span><input id="stitching-charges" type="number" min="0" step="0.01" value="0"></div></div>
+                                <div class="field"><label for="additional-charges">Additional charges</label><div class="amount-input"><span>Rs</span><input id="additional-charges" type="number" min="0" step="0.01" value="0"></div></div>
+                                <div class="field"><label for="discount">Discount</label><div class="amount-input"><span>Rs</span><input id="discount" type="number" min="0" step="0.01" value="0"></div></div>
+                                <div class="field"><label for="advance-payment">Advance payment</label><div class="amount-input"><span>Rs</span><input id="advance-payment" type="number" min="0" step="0.01" value="0"></div></div>
+                                <div class="field"><label for="payment-method">Payment method</label><select id="payment-method"><option>Cash</option><option>Easypaisa</option><option>JazzCash</option><option>Bank Transfer</option><option>Other</option></select></div>
+                                <div class="field"><label>Payment status</label><div class="status-preview" id="payment-status">Unpaid</div></div>
+                            </div>
+                            <div class="totals-row"><div><span>Final total</span><strong id="final-total">Rs 0.00</strong></div><div><span>Remaining balance</span><strong id="remaining-balance">Rs 0.00</strong></div></div>
+                        </div>
+                        <div class="summary-card">
+                            <div class="summary-heading"><div><p class="eyebrow">FINAL REVIEW</p><h4>Order summary</h4></div><span class="summary-lock">Review before saving</span></div>
+                            <div id="order-summary"></div>
+                        </div>
+                        <div class="step-actions step-actions-split"><button class="button button-outline" type="button" data-back="2">← Back: Measurements</button><button class="button button-gold" id="save-order" type="button">Save Order &amp; Generate Receipt <span aria-hidden="true">→</span></button></div>
+                    </section>
+                </form>
+
+                <section class="success-panel" id="success-panel" hidden></section>
+            </section>
+        </main>
+    </div>
+
+    <dialog class="details-dialog" id="details-dialog">
+        <button class="dialog-close" id="close-details" type="button" aria-label="Close order details">×</button>
+        <div id="details-content"></div>
+    </dialog>
+    <section class="print-receipt" id="print-receipt" hidden aria-label="Printable order receipt"></section>
+</body>
+</html>
